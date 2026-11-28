@@ -3,6 +3,7 @@
 Each listed file has an entry in SHA256SUMS.txt. The ledger excludes itself.
 
 - `.gitattributes`
+- `.github/workflows/lean.yml`
 - `.github/workflows/pdf.yml`
 - `.github/workflows/replay.yml`
 - `.github/workflows/verify.yml`
@@ -22,6 +23,7 @@ Each listed file has an entry in SHA256SUMS.txt. The ledger excludes itself.
 - `STATUS.md`
 - `audits/public_safe_reports/LITERATURE_AUDIT.md`
 - `audits/public_safe_reports/MATHEMATICAL_AUDIT.md`
+- `formalization/Meteor.lean`
 - `formalization/README.md`
 - `paper/BUILD.md`
 - `paper/CHANGELOG_FROM_CANONICAL.md`
