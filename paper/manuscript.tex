@@ -1,0 +1,222 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,geometry}
+\geometry{margin=1in}
+\raggedbottom
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{Exponential bounds for stationary meteor flux and ordered tracers}
+\date{}
+\begin{document}
+\begin{abstract}
+For the stationary one-dimensional meteor process, we prove uniform exponential
+moments of the signed mass current across a bond and of the displacement of each
+ordered mass label, uniformly in the label. This answers both all-moment
+questions in Burdzy's Remark 5.3(i). Reversing a finite sequence of clock labels
+represents the integrated current as a sum of martingale differences whose
+squared magnitudes telescope against the energy lost by pairwise averaging.
+An anchored boundary representation transfers this estimate to the ordered tracer.
+\end{abstract}
+\maketitle
+\section{The questions}
+Each site of $\mathbb Z$ carries nonnegative mass. When its independent rate-one
+Poisson clock rings, it sends half of its mass to each neighbor, leaving zero
+at the ringing site. Start the field from $Q_\infty$, the equilibrium law obtained
+from unit masses. Write $F_t^j$ for the cumulative net mass crossing $(j,j+1)$
+to the right between times $0$ and $t$. Burdzy bounded its variance uniformly
+in time and bounded each ordered tracer's displacement moments of orders
+less than two \cite[Thm.~5.1 and Prop.~5.2]{burdzy}. Remark~5.3(i) of the same
+paper asks whether every positive moment is uniformly bounded in each case.
+\begin{theorem}\label{thm:main}
+For either sign, any $j\in\mathbb Z$ and $t\ge0$,
+\[
+ \E_{Q_\infty} e^{\pm F_t^j/2}\le e^{1/2},
+ \qquad
+ \E_{Q_\infty} e^{|F_t^j|/2}\le2e^{1/2}.
+\]
+For Burdzy's ordered tracer $H_t^y$ with initial zero boundary at site zero,
+every deterministic $y\in\mathbb R$, $t\ge0$, and integer $r\ge1$ satisfy
+\[
+ \Prob_{Q_\infty}(|H_t^y-H_0^y|>2r)\le4e^{(1-r)/2}.
+\]
+In particular $\sup_{y,t}\E_{Q_\infty}\exp(|H_t^y-H_0^y|/8)<\infty$.
+\end{theorem}
+The indexed question Q2687 concerns the flux. Its tracer companion is the
+preceding sentence of the same remark. The two inequalities concern single
+deterministic observation times. They make no assertion about the running
+maximum of a path.
+
+\section{Flux from unit masses}
+On a cycle of $L\ge4$ sites start all masses at one and all integrated currents
+at zero. For the rightward current $Y_i(u)$ through $(i,i+1)$, conservation
+reads $M^i_u=1+Y_{i-1}(u)-Y_i(u)$, with cyclic indices. A ring of site $i$
+subtracts $M^i_{u-}/2$ from $Y_{i-1}$ and adds it to $Y_i$. Let $e_i$ be the
+$i$th coordinate vector and $A_i$ the symmetric operator replacing coordinates
+$i-1,i$ by their average. The current vector thus obeys the affine recursion
+\[
+ Y\longmapsto A_iY+b_i,\qquad b_i=(e_i-e_{i-1})/2 .
+\]
+The recursion measures the integrated current itself, including its initial value.
+
+\begin{lemma}\label{lem:endpoint}
+$\E e^{\pm Y_j(u)}\le e^{1/2}$ for every cycle size, bond, and time $u$.
+\end{lemma}
+\begin{proof}
+Condition on the total number $K$ of rings up to fixed time $u$.
+By superposition of the equal-rate clocks their ordered labels, read in reverse
+as $I_1,\ldots,I_K$, are independent and uniform. Put
+\[
+ p_0=e_j,\quad Z_k=\langle p_{k-1},b_{I_k}\rangle,\quad
+ p_k=A_{I_k}p_{k-1},\quad S_k=\sum_{\ell=1}^{k}Z_\ell .
+\]
+Expanding the affine compositions from their last factor toward the first and
+using symmetry of each averaging operator gives $S_K=Y_j(u)$. The contribution
+of the initial current vanishes. Given $K$ and the preceding reverse labels,
+$Z_k$ has conditional mean zero since $\sum_i b_i=0$. Each $p_k$ is a probability
+vector, so $|Z_k|\le1/2$. Pairwise averaging has the classical squared-energy
+identity \cite{aldous}. In our normalization its exact relation to current is
+\[
+ \|p_{k-1}\|_2^2-\|p_k\|_2^2
+  =(p_{k-1}(I_k)-p_{k-1}(I_k-1))^2/2=2Z_k^2 .
+\]
+Consequently $V_k=\sum_{\ell\le k} Z_\ell^2=(1-\|p_k\|_2^2)/2\le1/2$ pathwise.
+For $|z|\le1/2$ one has $e^{z-z^2}\le1+z$ because
+$\log(1+z)-z+z^2$ vanishes at zero and has derivative $z(1+2z)/(1+z)$.
+The process $\exp(\pm S_k-V_k)$ therefore has conditional expected next
+value at most its current value. Starting from one,
+$\E[\exp(\pm S_K)\mid K]\le e^{1/2}$, also when $K=0$.
+Average over $K$ to conclude.
+\end{proof}
+
+For deterministic $s,t\ge0$, Cauchy--Schwarz gives, even for different bonds
+$j,h$,
+\begin{equation}\label{eq:two}
+ \E e^{\pm(Y_j(s+t)-Y_h(s))/2}
+ \le\big(\E e^{\pm Y_j(s+t)}\,\E e^{\mp Y_h(s)}\big)^{1/2}\le e^{1/2}.
+\end{equation}
+This estimate uses no independence between the two currents.
+
+\paragraph{A four-site calculation.}
+Ring sites 0 and 1 in that order. The first ring changes $Y_3$ to $-1/2$
+and $Y_0$ to $1/2$. Site 1 now holds $3/2$, so its ring gives
+$Y_0=-1/4$ and $Y_1=3/4$. To reconstruct $Y_0$, start the reverse calculation
+from $p_0=(1,0,0,0)$. Reading 1 then 0 gives increments $-1/2,1/4$
+and vectors $(1/2,1/2,0,0)$, $(1/4,1/2,0,1/4)$. Their squared increments
+sum to $5/16=(1-3/8)/2$. In the lifted boundary coordinates of Section~\ref{sec:tracer},
+the same history gives $B^0=1/2$, $B^1=B^2=5/4$.
+The label $y=5/4$ moves from site 1 to site 2, even though site 1's interval has
+collapsed to a point. The periodic lift obeys $B^{k+4}=B^k+4$.
+\[
+\begin{array}{c|c|c|c}
+\text{rings so far} & (M^0,M^1,M^2,M^3)& (B^0,B^1,B^2,B^3)&H^{5/4}\\ \hline
+\varnothing &(1,1,1,1)&(0,1,2,3)&1\\
+0 &(0,3/2,1,3/2)&(1/2,1/2,2,3)&1\\
+0,1 &(3/4,0,7/4,3/2)&(1/2,5/4,5/4,3)&2
+\end{array}
+\]
+
+\section{Passage to the stationary process}
+Fix a finite horizon $T$. Trace dependencies of masses at both endpoints of a
+queried bond backward from time $T$, retaining earlier times on each reached
+site. A ring can bring in a dependence from a neighboring site only through
+a step at a strictly earlier time than the preceding step. Reaching graph
+distance $r$ from the two endpoints requires an ordered chain of $r$
+nearest-neighbor clock events. There are at most $2\cdot2^r$ spatial choices.
+For each fixed sequence the expected number of decreasing tuples in $[0,T]$ is
+$T^r/r!$ by the Poisson factorial moment formula, including repeated sites
+because all ring times in a tuple are distinct. Thus the probability of
+reaching that distance is at most $2(2T)^r/r!\to0$. The backward dependence
+set is almost surely spatially bounded and every such finite set has finitely
+many rings on $[0,T]$. The rings directly queried for the flux lie at its two
+endpoints. The same assertion holds for the union of finitely many queried bonds.
+
+Couple cycles on increasing central intervals to the line using the same
+clocks on those intervals. With unit starting masses, once an interval contains
+the backward dependence set and a buffer site on each side, the relevant
+currents coincide with their line values: following the backward recursion
+never encounters the periodic seam. Fatou's lemma transfers both
+Lemma~\ref{lem:endpoint} and \eqref{eq:two} to the line at fixed times.
+
+By Burdzy's Corollary~4.2 \cite{burdzy}, the mass field at integer times
+$s\to\infty$ from constant unit initial mass converges weakly to $Q_\infty$
+in the countable product topology. The constant field satisfies the
+hypotheses of i.i.d. nonnegative entries of mean one. By the Skorokhod
+representation theorem for this Polish product, couple these time-$s$ fields
+and a limiting stationary initial field to converge coordinatewise almost
+surely. Use a single independent family of future clocks on $[0,t]$ for all
+the coupled fields. At each $s$ this gives the correct joint law since
+the actual future clocks are independent of the state at $s$. Conditional on
+these clocks, each queried current is a linear function of finitely many
+input masses. It converges almost surely to the corresponding stationary
+current. Taking $h=j$ in \eqref{eq:two} and applying Fatou proves the first
+bound of Theorem~\ref{thm:main}. Summing the two signs gives the absolute-value
+bound. For every $\alpha>0$ use
+$x^\alpha\le(2\alpha/e)^\alpha e^{x/2}$ for $x\ge0$.
+
+\section{The anchored inverse and its displacement}\label{sec:tracer}
+Burdzy's ordered labels use boundaries $B_0^0=0$,
+$B_0^{k+1}-B_0^k=M_0^k$. Their convention is
+\begin{equation}\label{eq:inverse}
+ H_t^y=k\quad\Longleftrightarrow\quad B_t^k\le y<B_t^{k+1}.
+\end{equation}
+At a ring of site $i$, replace $B^i,B^{i+1}$ by their common average. This
+preserves order, empties site $i$ and gives each neighbor half the lost mass.
+The signed changes at each boundary therefore satisfy $B_t^k=B_0^k-F_t^{k-1}$.
+
+Under the unit start, boundaries at time $u$ are $k-Y_{k-1}(u)$. To observe
+the interval $[s,s+t]$ with its initial zero boundary fixed at zero, subtract
+the position of its zeroth boundary at time $s$. The resulting positions are
+\[
+ B_{s,t}^k=k-Y_{k-1}(s+t)+Y_{-1}(s).
+\]
+Equation~\eqref{eq:two} gives $\E e^{\pm(B_{s,t}^k-k)/2}\le e^{1/2}$.
+For fixed $k$, the initial recentered boundary at $s$ is a finite signed sum
+of mass coordinates between 0 and $k$. Its change during the next $t$ units
+is minus the future current through $(k-1,k)$. Thus the coupling in the
+preceding section gives almost sure convergence of this recentered boundary
+to $B_t^k$ with the prescribed stationary anchor. Fatou yields
+\begin{equation}\label{eq:bound}
+ \E_{Q_\infty} e^{\pm(B_t^k-k)/2}\le e^{1/2}\qquad(k\in\mathbb Z,\ t\ge0).
+\end{equation}
+For each fixed $t$ the tails of $\{|B_t^k-k|>|k|/2\}$ are summable in
+$k$, by \eqref{eq:bound} and Markov's inequality. Borel--Cantelli gives
+$B_t^k\to\pm\infty$ as $k\to\pm\infty$ almost surely. Monotonicity thus
+makes \eqref{eq:inverse} well defined, including empty mass intervals.
+
+Set $m=\lfloor y\rfloor$. If $H_t^y>m+r$, integrality gives
+$H_t^y\ge m+r+1$. Hence $B_t^{m+r+1}\le y<m+1$, a downward deviation
+greater than $r$ from its index. If $H_t^y<m-r$, then $B_t^{m-r}>y\ge m$,
+an upward deviation greater than $r$. Markov's inequality in \eqref{eq:bound},
+with the appropriate sign for each deterministic index, gives
+$\Prob(|H_t^y-m|>r)\le 2e^{(1-r)/2}$.
+Apply this bound at $0$ and $t$ with the same
+deterministic $m$ and take a union bound to get
+$\Prob(|H_t^y-H_0^y|>2r)\le4e^{(1-r)/2}$. No random bond is used in these
+estimates. With $D=|H_t^y-H_0^y|$, split $D\le2$ and
+$2r<D\le2(r+1)$, $r\ge1$. The exponential moment of $D/8$ is bounded by
+\[
+ e^{1/4}+4\sum_{r=1}^{\infty}e^{(r+1)/4+(1-r)/2}<\infty .
+\]
+This bound is uniform in $t,y$ and implies all positive power moments.
+
+\paragraph{Scope.}
+The proof concerns the stationary one-dimensional nearest-neighbor process
+with deterministic labels. Optimal exponents and constants remain undetermined.
+Burdzy already inverted deterministic ordered boundaries in the original tracer
+estimate. The edge-averaging process underlying the reverse weights also
+appears in Eide's diffusive concentration and central limit theorems
+\cite{eide}. Those diffusive-scale estimates concern the spreading profile.
+Here the unscaled signed current is controlled uniformly through a realized
+quadratic budget, and the anchored inverse transfers that estimate to the tracer.
+The exact finite replays and illustrations accompany the analytic argument.
+ChatGPT Astra 6.2 (OpenAI Codex) audited the mathematical arguments, and GPT-6.2 Sol reviewed the literature. It has no formal proof
+certificate or external peer review.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

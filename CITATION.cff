@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the archived version of this mathematical result."
+type: software
+title: "Exponential bounds for stationary meteor flux and ordered tracers"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+repository-code: "https://github.com/DannyExperiments/stationary-meteor-flux-and-tracer"
+doi: "10.5281/zenodo.24625895"
+date-released: "2026-11-28"
+keywords:
+  - "meteor process"
+  - "interacting particle systems"
+  - "stationary mass transport"
+  - "integrated bond current"
+  - "ordered tracer"
+  - "exponential moments"
+  - "pairwise averaging"
+  - "martingale concentration"
+  - "potlatch process"
+  - "one-dimensional lattice"
+  - "Burdzy conjecture"
+  - "Q2687"

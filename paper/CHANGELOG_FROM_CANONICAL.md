@@ -1,0 +1,3 @@
+# Changes from the submitted proofs
+
+The two arguments are presented in one manuscript with a common two-time endpoint estimate for different deterministic bonds. The upper-tail inversion now uses the strict event H > floor(y) + r and tests the boundary with index floor(y) + r + 1. The submitted comparison with index floor(y) + r lost a factor exp(1/2). The corrected index gives exactly the submitted theorem's constant. The moment at parameter 1/8 is justified by an explicit geometric series. Section 2 adds an exact two-ring example and Section 4 credits the earlier inversion and averaging arguments.

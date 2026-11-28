@@ -1,0 +1,3 @@
+1649 histories checked on cycles of sizes 4 and 5 at every bond.
+Forward mass, reverse current, exact quadratic budget and restart passed.
+Half-open inverse, coincident boundaries and both strict tail events passed.

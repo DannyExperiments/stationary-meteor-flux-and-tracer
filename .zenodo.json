@@ -1,0 +1,26 @@
+{
+  "title": "Exponential bounds for stationary meteor flux and ordered tracers",
+  "description": "In the one-dimensional stationary meteor process, independent rate-one clocks at integer sites send half of each ringing site's mass to either neighbor. For the signed mass current F through any fixed bond over [0,t], each of E exp(F/2) and E exp(−F/2) is at most exp(1/2), uniformly in t. For Burdzy's ordered tracer with deterministic real label y, its displacement D satisfies P(D > 2r) ≤ 4 exp((1−r)/2) for integers r ≥ 1, uniformly in y and t. In particular the moment E exp(D/8) is uniformly bounded. The flux answers catalog Q2687. The tracer answers the companion conjecture in the same Remark 5.3(i).\n\nOn finite cycles from unit masses, reversing clock labels writes the current as a martingale whose realized sum of squared increments equals one half of the energy lost by a probability vector under pairwise averaging. An exponential supermartingale gives the endpoint estimate. Cauchy–Schwarz, finite dependence on the clock history and convergence from unit masses transfer it to stationary current. Reanchoring the ordered boundaries before taking the stationary limit gives a uniform exponential bound at each deterministic boundary index. Inverting the half-open intervals then controls the tracer displacement, including exact ties.\n\nBurdzy's Theorem 5.1 bounded stationary current variance, and Proposition 5.2 gave ordered tracer moments of orders below two. His original paper already used deterministic boundary inversion. Aldous and Lanoue treated the averaging-energy identity, and Eide studied diffusive concentration and a central limit theorem for the averaging profile. The contribution here is a time-uniform exponential estimate for the unscaled signed current and its transfer to the anchored tracer. A bounded literature review through November 28, 2026 found no prior resolution of the two all-moment questions. Priority remains uncertain.\n\nThe analytic proofs include finite-volume localization and a stationary limit. An exact rational replay covers 4,096 four-site histories. An independently written integer replay checks 1,649 histories at every bond of two cycle sizes, boundary restart identities, half-open inverses and strict tail-event indices. The paper includes a two-ring worked example with a tied boundary. A rotating three-dimensional figure and a downloadable self-contained explorer illustrate it. The six downloads are the PDF, matching LaTeX source, bibliography, citation metadata, checksum ledger and complete versioned evidence archive. The exponents and constants have no optimality claim. The statements concern marginal times, the stationary line model and deterministic labels. Internally reviewed, without external peer review or formal verification.\n\nChatGPT Astra 6.2 (OpenAI Codex) audited the supplied mathematical arguments, corrected the strict integer index in the tracer proof and prepared the manuscript, exact replays and illustrations. GPT-6.2 Sol reviewed the literature and compared related results. DannyExperiments is the citation identity.",
+  "upload_type": "publication",
+  "creators": [
+    {
+      "name": "DannyExperiments"
+    }
+  ],
+  "keywords": [
+    "meteor process",
+    "interacting particle systems",
+    "stationary mass transport",
+    "integrated bond current",
+    "ordered tracer",
+    "exponential moments",
+    "pairwise averaging",
+    "martingale concentration",
+    "potlatch process",
+    "one-dimensional lattice",
+    "Burdzy conjecture",
+    "Q2687"
+  ],
+  "version": "1.0.0",
+  "publication_type": "preprint"
+}

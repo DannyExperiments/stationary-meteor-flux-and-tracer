@@ -1,0 +1,9 @@
+# Internal mathematical audit
+
+The review matched the flux sign, stationary law, clock rates, initial boundary anchor and half-open tracer convention to Burdzy's definitions. On a finite cycle the reverse labels are independent and uniform conditional on their count. Averaging lowers squared norm by twice the squared current increment. This gives a deterministic quadratic budget of one half, an exponential supermartingale and the two-time Cauchy–Schwarz estimate.
+
+For fixed observation time the backward nearest-neighbor dependency probability beyond distance r is at most 2(2T)^r/r!. The cycle can therefore agree with the line in a finite dependency window. Corollary 4.2 supplies weak convergence of the unit-start mass field. Common independent future clocks allow a finite-coordinate continuous mapping before Fatou. The stationary limit uses the signed integrated current and retains the boundary anchor.
+
+**Tracer correction.** At m = floor(y), including all H ≥ m+r in the upper comparison costs a factor exp(1/2) against the submitted constant. The actual upper tail is H > m+r. Its integrality gives H ≥ m+r+1, so B^(m+r+1) ≤ y < m+1, a negative fluctuation of more than r. On H < m−r, one has B^(m−r) > y ≥ m, a positive fluctuation of more than r. The moment bound at deterministic boundaries gives 2 exp((1−r)/2) for each time's two-sided tail. Summing over times 0 and t gives 4 exp((1−r)/2), preserving the headline bound. Half-open intervals also settle ties at empty sites. The remaining exponential-moment claim follows by geometric summation.
+
+The exact rational replay covers 4,096 histories. The separate integer replay checks 1,649 histories, every bond, recentered dynamics and both strict tail implications. The analytical argument covers arbitrary times and the infinite stationary process. Confidence in mathematical correctness after correction is high. External peer review and machine formalization remain outstanding.

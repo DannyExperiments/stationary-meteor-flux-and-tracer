@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meteor flux on a four-site cycle</title>
+<style>
+:root{color-scheme:light;--paper:#f6f2ea;--ink:#16282b;--muted:#536662;--line:#bdc7bd;--jade:#00776c;--amber:#aa4a26}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,sans-serif}main{max-width:1050px;margin:auto;padding:28px clamp(16px,4vw,60px) 48px}h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:clamp(30px,5vw,58px);line-height:1.08;margin:.3em 0}h2{margin:.25em 0;font-size:27px}.sub{color:var(--muted);margin:0 0 20px}.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:center;border-block:1px solid var(--line);padding:16px 0}canvas{width:100%;height:300px;touch-action:pan-y;display:block}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button{font:inherit;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink);padding:6px 12px;cursor:pointer}button[aria-pressed=true]{color:white;background:var(--jade);border-color:var(--jade)}input{width:100%;accent-color:var(--jade)}.readout{font-family:Georgia,serif;font-size:24px}.note{font-size:14px;color:var(--muted)}.mono{font-variant-numeric:tabular-nums}.band{display:flex;width:100%;height:44px;margin:8px 0 4px}.band span{color:white;min-width:0;overflow:hidden;white-space:nowrap;text-align:center;padding-top:9px;border-radius:2px;box-shadow:inset -1px 0 var(--paper)}.scale{position:relative;margin-bottom:22px}.labelmark{position:absolute;top:-49px;color:#16282b;font-weight:bold;transform:translateX(-50%);pointer-events:none}.bounds{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line)}@media(max-width:680px){.layout{grid-template-columns:1fr;gap:6px}canvas{height:235px}.controls{margin:8px 0}}
+</style></head><body><main><h1>Meteor flux on a four-site cycle</h1>
+<p class="sub">Follow two clock rings. The height of each column is the mass at its site. The copper column contains the selected label.</p>
+<div class="controls" role="group" aria-label="Ring history"><button data-step="0">Unit masses</button><button data-step="1">Ring site 0</button><button data-step="2">Then ring site 1</button></div>
+<div class="layout"><div><canvas id="scene" aria-label="Rotating four-site cycle with columns showing mass values also listed in the table"></canvas><button id="orbit">Rotate view</button> <span class="note">Drag the diagram to turn it.</span></div>
+<div><h2 id="stateTitle"></h2><p id="explain"></p><div aria-live="polite" class="readout" id="current"></div>
+<label for="slider">Ordered label <strong id="labelValue"></strong></label><input id="slider" type="range" min="4" max="31" step="1" value="10"><div id="where" class="mono"></div></div></div>
+<h2>Ordered mass intervals</h2><p class="note">Each site owns its left endpoint. Zero-mass sites have empty intervals. The triangle marks the selected label.</p>
+<div class="band" id="band"></div><div class="scale"><span class="labelmark" id="mark">▼</span></div><div class="bounds" id="boundText"></div>
+<table><thead><tr><th>Site</th><th>Mass</th><th>Left boundary</th><th>Right boundary</th></tr></thead><tbody id="data"></tbody></table></main>
+<script>
+"use strict";
+const steps=[
+ {name:"Unit masses",mass:[1,1,1,1],b:[0,1,2,3,4],flux:0,text:"The bond (0, 1) has carried zero mass. Every label starts in a unit-length interval."},
+ {name:"Site 0 rings",mass:[0,1.5,1,1.5],b:[.5,.5,2,3,4.5],flux:.5,text:"Site 0 sends one half to each neighbor. The rightward transfer increases the current through (0, 1) by one half."},
+ {name:"Site 1 rings",mass:[.75,0,1.75,1.5],b:[.5,1.25,1.25,3,4.5],flux:-.25,text:"Site 1 sends three quarters back across (0, 1). Its two boundaries meet at 5/4, where the half-open rule assigns the tracer to site 2."}
+];
+const $=id=>document.getElementById(id);
+let index=2, angle=-.7, orbit=false, pointer=null, lastTime=null;
+const canvas=$("scene"), ctx=canvas.getContext("2d");
+function frac(v){const sign=v<0?"−":"";v=Math.abs(v);for(const den of [1,2,4,8]){if(Number.isInteger(v*den)) return sign+(v*den)+(den===1?"":"/"+den)}return String(v)}
+function label(){return Number($("slider").value)/8}
+function tracer(){let k=0;while(steps[index].b[k+1]<=label())k++;return k}
+function paint(){
+ const ratio=Math.min(window.devicePixelRatio||1,2), w=canvas.clientWidth, h=canvas.clientHeight;
+ if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)}
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+ const mass=steps[index].mass, active=tracer(), rx=Math.min(w*.33,165);
+ const nodes=mass.map((_,i)=>({i,x:w/2+rx*Math.cos(angle+i*Math.PI/2),y:h*.64+h*.16*Math.sin(angle+i*Math.PI/2)}));
+ ctx.lineWidth=3;ctx.strokeStyle="#93a59e";ctx.beginPath();nodes.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();
+ nodes.sort((a,b)=>a.y-b.y).forEach(({x,y,i})=>{const top=y-mass[i]*h*.22;
+  ctx.strokeStyle=ctx.fillStyle=i===active?"#aa4a26":"#00776c";ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,top);ctx.stroke();ctx.beginPath();ctx.ellipse(x,top,7,5,0,0,Math.PI*2);ctx.fill();
+  ctx.textAlign="center";ctx.fillStyle="#16282b";ctx.font="15px Arial";ctx.fillText("site "+i,x,y+23)});
+}
+function update(){
+ const s=steps[index], k=tracer();
+ document.querySelectorAll("[data-step]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.step)===index));
+ $("stateTitle").textContent=s.name;$("explain").textContent=s.text;$("current").textContent="Current Y₀ = "+frac(s.flux);
+ $("labelValue").textContent="y = "+frac(label());$("where").textContent="H = "+k+"   ·   "+frac(s.b[k])+" ≤ y < "+frac(s.b[k+1]);
+ $("band").replaceChildren();$("data").replaceChildren();s.mass.forEach((m,i)=>{
+  const span=document.createElement("span");span.style.width=m*25+"%";span.style.background=i===k?"#aa4a26":"#00776c";span.textContent=m?"site "+i:"";$("band").appendChild(span);
+  const row=document.createElement("tr");[i,frac(m),frac(s.b[i]),frac(s.b[i+1])].forEach(v=>{const td=document.createElement("td");td.textContent=v;row.appendChild(td)});$("data").appendChild(row)});
+ $("mark").style.left=(label()-s.b[0])*25+"%";$("boundText").textContent="Lifted boundaries B⁰ through B⁴: "+s.b.map(frac).join(", ")+".";
+ paint();
+}
+document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{index=Number(b.dataset.step);update()});$("slider").oninput=update;
+function toggle(value){orbit=value;$("orbit").textContent=value?"Pause rotation":"Rotate view";$("orbit").setAttribute("aria-pressed",value);lastTime=null;if(value)requestAnimationFrame(animate)}
+function animate(now){if(!orbit)return;if(lastTime!==null)angle+=Math.min(now-lastTime,80)*.0006;lastTime=now;paint();requestAnimationFrame(animate)}
+$("orbit").onclick=()=>toggle(!orbit);
+canvas.onpointerdown=e=>{toggle(false);pointer=e.clientX;canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(pointer!==null){angle+=(e.clientX-pointer)*.012;pointer=e.clientX;paint()}};
+canvas.onpointerup=canvas.onpointercancel=()=>{pointer=null};window.addEventListener("resize",paint);update();
+</script></body></html>
